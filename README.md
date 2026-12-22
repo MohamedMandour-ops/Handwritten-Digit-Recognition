@@ -5,7 +5,7 @@ A Pattern Recognition (HU103) course project that recognizes handwritten digits 
 ## Features
 
 - Data cleaning, normalization, standardization and HOG feature extraction
-- Classification with KNN, SVM and Logistic Regression
+- Classification with KNN, SVM, Logistic Regression and Gaussian Naive Bayes
 - Clustering with K-Means
 - Separate train, validation and test sets, plus 5-fold cross-validation
 - PCA dimensionality reduction (95% of variance, 1296 → 398 features)
@@ -27,6 +27,8 @@ A Pattern Recognition (HU103) course project that recognizes handwritten digits 
 | SVM + PCA | 96.51% | 96.53% | 96.44% | 96.46% |
 
 The automatic recommendation selects **SVM** (cross-validation F1-score: 96.88%).
+
+Naive Bayes is implemented in the Python modules; run `python main.py` to get its results in `results/`.
 
 ## Project structure
 

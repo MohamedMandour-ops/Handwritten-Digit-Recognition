@@ -14,7 +14,8 @@ from evaluate import (cross_validate_classifiers, cross_validate_kmeans,
 from features import augment_dataset, extract_hog_features
 from predict import FILES
 from train import (make_kmeans, make_knn, make_logistic, make_svm,
-                   map_clusters, train_pca, tune, with_scaler)
+                   make_naive_bayes, map_clusters, train_pca, tune,
+                   with_scaler)
 
 
 def main():
@@ -32,7 +33,9 @@ def main():
     best_svm, svm_scores = tune(
         make_svm, [("linear", 0.1), ("linear", 1), ("rbf", 1), ("rbf", 10)], *data)
     best_c, log_scores = tune(make_logistic, [0.01, 0.1, 1.0, 10.0], *data)
-    for name, scores in [("knn", knn_scores), ("svm", svm_scores),
+    best_vs, nb_scores = tune(make_naive_bayes,
+                              [1e-9, 1e-5, 1e-3, 1e-1], *data)
+    for name, scores in [("naive_bayes", nb_scores), ("knn", knn_scores), ("svm", svm_scores),
                          ("logistic", log_scores)]:
         pd.DataFrame(scores, columns=["Params", "Validation Accuracy"]).to_csv(
             results / f"{name}_tuning_results.csv", index=False)
@@ -41,6 +44,7 @@ def main():
         "KNN": with_scaler(make_knn(best_k)),
         "SVM": with_scaler(make_svm(best_svm)),
         "Logistic Regression": with_scaler(make_logistic(best_c)),
+        "Naive Bayes": with_scaler(make_naive_bayes(best_vs)),
     }, H_train, y_train)
     cv = pd.concat([cv, cross_validate_kmeans(H_train, y_train)],
                    ignore_index=True)
@@ -58,6 +62,7 @@ def main():
         "KNN": make_knn(best_k),
         "SVM": make_svm(best_svm, probability=True),
         "Logistic Regression": make_logistic(best_c),
+        "Naive Bayes": make_naive_bayes(best_vs),
     }
     predictions = {n: m.fit(S_final, y_final).predict(S_test)
                    for n, m in classifiers.items()}

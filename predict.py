@@ -8,6 +8,7 @@ from preprocessing import preprocess_image
 
 FILES = {"KNN": "knn_model.pkl", "SVM": "svm_model.pkl",
          "Logistic Regression": "logistic_model.pkl",
+         "Naive Bayes": "naive_bayes_model.pkl",
          "K-Means": "kmeans_model.pkl", "scaler": "scaler_final.pkl",
          "cluster_mapping": "cluster_to_digit.pkl",
          "recommendation": "recommendation.pkl"}

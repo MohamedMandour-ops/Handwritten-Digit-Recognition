@@ -5,6 +5,7 @@ from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
+from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -25,6 +26,10 @@ def make_svm(config, probability=False):
 def make_logistic(c):
     return LogisticRegression(C=c, max_iter=2000, solver="lbfgs",
                               random_state=RANDOM_STATE)
+
+
+def make_naive_bayes(var_smoothing):
+    return GaussianNB(var_smoothing=var_smoothing)
 
 
 def make_kmeans():
