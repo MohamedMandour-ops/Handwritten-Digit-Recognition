@@ -64,7 +64,7 @@ def preprocess_image(image, image_size=28, crop_box=None, debug=False):
     ]).astype(np.float32)
 
     # Typical paper: bright background + dark ink. MNIST: dark background + bright digit.
-    if np.median(border) > np.median(gray):
+    if np.median(border) > 127:
         digit_intensity = 255 - gray
         polarity = "dark ink on light background (inverted)"
     else:
