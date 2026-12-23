@@ -43,6 +43,7 @@ Naive Bayes is implemented in the Python modules; run `python main.py` to get it
 | `explain.py` | LIME explanations |
 | `predict.py` | Model loading and prediction |
 | `main.py` | Full training pipeline |
+|- `multi.py`: splits an image into digits and classifies each one, so the app can read numbers like 25.|
 | `*.ipynb` | Step-by-step notebook with outputs |
 
 ## How to run
