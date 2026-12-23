@@ -7,6 +7,7 @@ import streamlit as st
 from PIL import Image
 
 from config import MODEL_DIR, RESULTS_DIR
+from multi import predict_number
 from predict import load_models, predict_new_image
 
 st.set_page_config(page_title="Digit Recognition", page_icon="🔢")
@@ -24,7 +25,21 @@ except FileNotFoundError:
     st.error("Models not found. Run `python main.py` first.")
     st.stop()
 
-predict_tab, results_tab = st.tabs(["Predict", "Model comparison"])
+predict_tab, multi_tab, results_tab = st.tabs(
+    ["Predict", "Multiple digits", "Model comparison"])
+
+# Runs before the single-digit tab, so its st.stop() cannot hide this one.
+with multi_tab:
+    number_file = st.file_uploader("Upload an image with several digits",
+                                   type=["png", "jpg", "jpeg"], key="multi")
+    if number_file:
+        number_image = Image.open(number_file)
+        st.image(number_image, caption="Uploaded image", width=400)
+        try:
+            number = predict_number(number_image, models)
+            st.metric("Predicted number", number or "No digits found")
+        except ValueError as error:
+            st.error(str(error))
 
 with predict_tab:
     name = st.selectbox("Model", ["Automatic", "KNN", "SVM",
